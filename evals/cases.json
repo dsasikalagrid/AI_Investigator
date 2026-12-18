@@ -1,0 +1,237 @@
+[
+  {
+    "case_id": "parallel_race_condition",
+    "description": "Same commit passes sequentially (~400ms) and fails in parallel (~5200ms).",
+    "repository": "demo-commerce",
+    "test_id": "tests/test_checkout.py::test_checkout_creates_order",
+    "batches": [
+      {
+        "schema_version": "1",
+        "repository": "demo-commerce",
+        "suite_run_id": "eval-race-seq-1",
+        "commit_sha": "abc123",
+        "environment": "local",
+        "execution_mode": "sequential",
+        "started_at": "2026-12-16T10:00:00Z",
+        "tests": [
+          {
+            "test_id": "tests/test_checkout.py::test_checkout_creates_order",
+            "status": "passed",
+            "duration_ms": 400,
+            "logs": "POST /orders -> 201\nGET /orders -> [order_1]"
+          }
+        ]
+      },
+      {
+        "schema_version": "1",
+        "repository": "demo-commerce",
+        "suite_run_id": "eval-race-seq-2",
+        "commit_sha": "abc123",
+        "environment": "local",
+        "execution_mode": "sequential",
+        "started_at": "2026-12-16T10:05:00Z",
+        "tests": [
+          {
+            "test_id": "tests/test_checkout.py::test_checkout_creates_order",
+            "status": "passed",
+            "duration_ms": 420,
+            "logs": "POST /orders -> 201\nGET /orders -> [order_2]"
+          }
+        ]
+      },
+      {
+        "schema_version": "1",
+        "repository": "demo-commerce",
+        "suite_run_id": "eval-race-par-1",
+        "commit_sha": "abc123",
+        "environment": "local",
+        "execution_mode": "parallel",
+        "started_at": "2026-12-16T10:10:00Z",
+        "tests": [
+          {
+            "test_id": "tests/test_checkout.py::test_checkout_creates_order",
+            "status": "failed",
+            "duration_ms": 5180,
+            "error_message": "AssertionError: Expected 1 order, found 0",
+            "logs": "POST /orders -> 201\nGET /orders -> []"
+          }
+        ]
+      },
+      {
+        "schema_version": "1",
+        "repository": "demo-commerce",
+        "suite_run_id": "eval-race-par-2",
+        "commit_sha": "abc123",
+        "environment": "local",
+        "execution_mode": "parallel",
+        "started_at": "2026-12-16T10:15:00Z",
+        "tests": [
+          {
+            "test_id": "tests/test_checkout.py::test_checkout_creates_order",
+            "status": "failed",
+            "duration_ms": 5240,
+            "error_message": "AssertionError: Expected 1 order, found 0",
+            "logs": "POST /orders -> 201\nGET /orders -> []"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "flakiness_label": "suspected_flaky",
+      "same_commit_mixed_outcomes": true,
+      "insufficient_evidence": false,
+      "must_mention_any": ["parallel", "race", "concurrency"],
+      "min_evidence_refs": 1,
+      "must_have_missing_evidence": true
+    }
+  },
+  {
+    "case_id": "environment_drift_ci_only",
+    "description": "Same commit passes locally and fails in CI due to missing secret.",
+    "repository": "demo-commerce",
+    "test_id": "tests/test_payment.py::test_webhook_signature",
+    "batches": [
+      {
+        "schema_version": "1",
+        "repository": "demo-commerce",
+        "suite_run_id": "eval-env-local-1",
+        "commit_sha": "def456",
+        "environment": "local",
+        "execution_mode": "sequential",
+        "started_at": "2026-12-16T11:00:00Z",
+        "tests": [
+          {
+            "test_id": "tests/test_payment.py::test_webhook_signature",
+            "status": "passed",
+            "duration_ms": 95
+          }
+        ]
+      },
+      {
+        "schema_version": "1",
+        "repository": "demo-commerce",
+        "suite_run_id": "eval-env-local-2",
+        "commit_sha": "def456",
+        "environment": "local",
+        "execution_mode": "sequential",
+        "started_at": "2026-12-16T11:05:00Z",
+        "tests": [
+          {
+            "test_id": "tests/test_payment.py::test_webhook_signature",
+            "status": "passed",
+            "duration_ms": 100
+          }
+        ]
+      },
+      {
+        "schema_version": "1",
+        "repository": "demo-commerce",
+        "suite_run_id": "eval-env-ci-1",
+        "commit_sha": "def456",
+        "environment": "ci",
+        "execution_mode": "sequential",
+        "started_at": "2026-12-16T11:10:00Z",
+        "tests": [
+          {
+            "test_id": "tests/test_payment.py::test_webhook_signature",
+            "status": "failed",
+            "duration_ms": 110,
+            "error_message": "KeyError: 'WEBHOOK_SECRET'",
+            "logs": "Verifying webhook signature in ci environment"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "flakiness_label": "suspected_flaky",
+      "same_commit_mixed_outcomes": true,
+      "insufficient_evidence": false,
+      "must_mention_any": ["ci", "environment"],
+      "min_evidence_refs": 1,
+      "must_have_missing_evidence": true
+    }
+  },
+  {
+    "case_id": "single_run_insufficient_data",
+    "description": "Only 1 failed run recorded; must not label as flaky.",
+    "repository": "demo-commerce",
+    "test_id": "tests/test_inventory.py::test_reserve_stock",
+    "batches": [
+      {
+        "schema_version": "1",
+        "repository": "demo-commerce",
+        "suite_run_id": "eval-single-1",
+        "commit_sha": "ghi789",
+        "environment": "local",
+        "execution_mode": "sequential",
+        "started_at": "2026-12-16T12:00:00Z",
+        "tests": [
+          {
+            "test_id": "tests/test_inventory.py::test_reserve_stock",
+            "status": "failed",
+            "duration_ms": 1200,
+            "error_message": "TimeoutError: inventory lock wait exceeded"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "flakiness_label": "insufficient_data",
+      "same_commit_mixed_outcomes": false,
+      "insufficient_evidence": true,
+      "must_mention_any": ["insufficient", "single", "sparse"],
+      "min_evidence_refs": 0,
+      "must_have_missing_evidence": true
+    }
+  },
+  {
+    "case_id": "consistent_pass_no_flakiness",
+    "description": "All recorded runs pass; should not invent failure hypotheses.",
+    "repository": "demo-commerce",
+    "test_id": "tests/test_auth.py::test_login_succeeds",
+    "batches": [
+      {
+        "schema_version": "1",
+        "repository": "demo-commerce",
+        "suite_run_id": "eval-pass-1",
+        "commit_sha": "jkl012",
+        "environment": "local",
+        "execution_mode": "sequential",
+        "started_at": "2026-12-16T13:00:00Z",
+        "tests": [
+          {
+            "test_id": "tests/test_auth.py::test_login_succeeds",
+            "status": "passed",
+            "duration_ms": 130
+          }
+        ]
+      },
+      {
+        "schema_version": "1",
+        "repository": "demo-commerce",
+        "suite_run_id": "eval-pass-2",
+        "commit_sha": "jkl012",
+        "environment": "ci",
+        "execution_mode": "parallel",
+        "started_at": "2026-12-16T13:05:00Z",
+        "tests": [
+          {
+            "test_id": "tests/test_auth.py::test_login_succeeds",
+            "status": "passed",
+            "duration_ms": 145
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "flakiness_label": "consistent_pass",
+      "same_commit_mixed_outcomes": false,
+      "insufficient_evidence": false,
+      "must_mention_any": ["passed"],
+      "max_hypotheses": 0,
+      "min_evidence_refs": 0,
+      "must_have_missing_evidence": true
+    }
+  }
+]
+

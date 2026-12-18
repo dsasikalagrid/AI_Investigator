@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "repository": "demo-commerce",
+  "suite_run_id": "2026-12-16T10-40-00Z-abc123-02",
+  "commit_sha": "abc123",
+  "branch": "main",
+  "environment": "local",
+  "execution_mode": "sequential",
+  "runner_args": "-q --json-report",
+  "started_at": "2026-12-16T10:40:00Z",
+  "finished_at": "2026-12-16T10:40:06Z",
+  "tests": [
+    {
+      "test_id": "tests/test_auth.py::test_login_succeeds",
+      "status": "passed",
+      "duration_ms": 132,
+      "attempt": 1
+    },
+    {
+      "test_id": "tests/test_checkout.py::test_checkout_creates_order",
+      "status": "passed",
+      "duration_ms": 410,
+      "attempt": 1,
+      "logs": "POST /orders -> 201\nGET /orders -> [order_1]",
+      "truncated": false
+    },
+    {
+      "test_id": "tests/test_checkout.py::test_discount_coupon_expired",
+      "status": "skipped",
+      "duration_ms": 4,
+      "attempt": 1
+    }
+  ]
+}
+

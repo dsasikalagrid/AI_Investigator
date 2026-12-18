@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "repository": "demo-commerce",
+  "suite_run_id": "2026-12-16T10-30-00Z-abc123-01",
+  "commit_sha": "abc123",
+  "branch": "main",
+  "environment": "local",
+  "execution_mode": "parallel",
+  "runner_args": "-n 4 --json-report",
+  "started_at": "2026-12-16T10:30:00Z",
+  "finished_at": "2026-12-16T10:30:18Z",
+  "tests": [
+    {
+      "test_id": "tests/test_auth.py::test_login_succeeds",
+      "status": "passed",
+      "duration_ms": 140,
+      "attempt": 1
+    },
+    {
+      "test_id": "tests/test_checkout.py::test_checkout_creates_order",
+      "status": "failed",
+      "duration_ms": 5200,
+      "attempt": 1,
+      "error_message": "AssertionError: Expected 1 order, found 0",
+      "stack_trace": "tests/test_checkout.py:42: AssertionError\nassert len(orders) == 1",
+      "logs": "POST /orders -> 201\nGET /orders -> []",
+      "truncated": false
+    },
+    {
+      "test_id": "tests/test_checkout.py::test_discount_coupon_expired",
+      "status": "skipped",
+      "duration_ms": 5,
+      "attempt": 1
+    }
+  ]
+}
+

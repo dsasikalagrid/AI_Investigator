@@ -1,0 +1,52 @@
+{
+  "created": 1765881000.0,
+  "duration": 6.45,
+  "exitcode": 1,
+  "tests": [
+    {
+      "nodeid": "tests/test_auth.py::test_login_succeeds",
+      "outcome": "passed",
+      "setup": { "duration": 0.01, "outcome": "passed" },
+      "call": { "duration": 0.12, "outcome": "passed", "stdout": "POST /login 200\n" },
+      "teardown": { "duration": 0.01, "outcome": "passed" }
+    },
+    {
+      "nodeid": "tests/test_checkout.py::test_checkout_creates_order",
+      "outcome": "failed",
+      "setup": { "duration": 0.02, "outcome": "passed" },
+      "call": {
+        "duration": 5.15,
+        "outcome": "failed",
+        "crash": {
+          "path": "tests/test_checkout.py",
+          "lineno": 42,
+          "message": "AssertionError: Expected 1 order, found 0"
+        },
+        "longrepr": "tests/test_checkout.py:42: AssertionError\nE   AssertionError: Expected 1 order, found 0",
+        "stdout": "POST /orders -> 201\nGET /orders -> []\n",
+        "log": [
+          { "levelname": "WARNING", "name": "orders", "msg": "order lookup returned empty list" }
+        ]
+      },
+      "teardown": { "duration": 0.01, "outcome": "passed" }
+    },
+    {
+      "nodeid": "tests/test_cart.py::test_cart_db_fixture",
+      "outcome": "error",
+      "setup": {
+        "duration": 0.03,
+        "outcome": "failed",
+        "crash": { "message": "RuntimeError: DB fixture failed" },
+        "longrepr": "conftest.py:12: RuntimeError: DB fixture failed"
+      },
+      "teardown": { "duration": 0.01, "outcome": "passed" }
+    },
+    {
+      "nodeid": "tests/test_checkout.py::test_discount_coupon_expired",
+      "outcome": "skipped",
+      "setup": { "duration": 0.005, "outcome": "skipped" },
+      "teardown": { "duration": 0.001, "outcome": "passed" }
+    }
+  ]
+}
+
